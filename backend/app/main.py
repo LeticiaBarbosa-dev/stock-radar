@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.routes import router
 from app.core.config import settings
 
 app = FastAPI(
@@ -8,18 +9,4 @@ app = FastAPI(
     version=settings.app_version,
 )
 
-
-@app.get("/")
-def home():
-    return {
-        "message": "Stock Radar API está funcionando!",
-        "status": "online",
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "application": "Stock Radar",
-    }
+app.include_router(router)
