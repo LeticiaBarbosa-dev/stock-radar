@@ -1,2 +1,7 @@
+# Neste PC com Windows, instalar o SQLAlchemy sem extensoes compiladas:
+#   set DISABLE_SQLALCHEMY_CEXT=1
+#   python -m pip install --no-binary sqlalchemy --no-deps sqlalchemy==2.1.10
 fastapi[standard]==0.168.1
 pydantic-settings==2.16.4
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
