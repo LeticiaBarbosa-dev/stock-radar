@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.routes import router
+from app.api.stocks import router as stocks_router
 from app.core.config import settings
 
 app = FastAPI(
@@ -10,3 +11,4 @@ app = FastAPI(
 )
 
 app.include_router(router)
+app.include_router(stocks_router)
